@@ -6,6 +6,24 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose") version "2.0.21"
 }
 
+val prepareKotlinSources by tasks.registering(Copy::class) {
+    from(
+        "MainActivity.kt",
+        "ElanStore.kt",
+        "ReminderWorker.kt",
+        "ReminderScheduler.kt",
+        "OAuth.kt"
+    )
+    into(layout.buildDirectory.dir("generated/elan-sources"))
+}
+
+tasks.configureEach {
+    if (name.startsWith("compile") && name.endsWith("Kotlin")) {
+        dependsOn(prepareKotlinSources)
+    }
+}
+
+
 android {
     namespace = "com.elan.app"
     compileSdk = 35
@@ -23,22 +41,17 @@ android {
     }
 
     
+
 sourceSets {
     getByName("main") {
         manifest.srcFile("AndroidManifest.xml")
-
-        java.setSrcDirs(listOf("."))
-        java.include(
-            "MainActivity.kt",
-            "ElanStore.kt",
-            "ReminderWorker.kt",
-            "ReminderScheduler.kt",
-            "OAuth.kt"
+        java.setSrcDirs(
+            listOf(layout.buildDirectory.dir("generated/elan-sources"))
         )
-
         res.srcDir(layout.buildDirectory.dir("generated/res/elan"))
     }
 }
+
 
 
     buildFeatures { compose = true; buildConfig = true }
