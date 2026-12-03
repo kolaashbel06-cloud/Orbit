@@ -22,13 +22,24 @@ android {
         manifestPlaceholders["admobAppId"] = project.findProperty("ADMOB_APP_ID") ?: "ca-app-pub-3940256099942544~3347511713"
     }
 
-    sourceSets {
-        getByName("main") {
-            manifest.srcFile("AndroidManifest.xml")
-            java.setSrcDirs(listOf(rootDir))
-            res.srcDir(layout.buildDirectory.dir("generated/res/elan"))
-        }
+    
+sourceSets {
+    getByName("main") {
+        manifest.srcFile("AndroidManifest.xml")
+
+        java.setSrcDirs(listOf("."))
+        java.include(
+            "MainActivity.kt",
+            "ElanStore.kt",
+            "ReminderWorker.kt",
+            "ReminderScheduler.kt",
+            "OAuth.kt"
+        )
+
+        res.srcDir(layout.buildDirectory.dir("generated/res/elan"))
     }
+}
+
 
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
