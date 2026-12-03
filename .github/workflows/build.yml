@@ -40,7 +40,7 @@ jobs:
             -PADMOB_BANNER_ID="${ADMOB_BANNER_ID}" \
             -PADMOB_APP_ID="${ADMOB_APP_ID}"
 
-            - name: Upload APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: elan-debug-apk
