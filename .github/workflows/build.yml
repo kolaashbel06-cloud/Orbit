@@ -1,5 +1,5 @@
 
-name: Build Élan Android APK
+name: Build Élan Release APK
 
 on:
   push:
@@ -27,22 +27,22 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Android APK
+      - name: Build Release APK
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
           ADMOB_BANNER_ID: ${{ secrets.ADMOB_BANNER_ID }}
           ADMOB_APP_ID: ${{ secrets.ADMOB_APP_ID }}
         run: |
-          gradle --no-daemon assembleDebug \
+          gradle --no-daemon assembleRelease \
             -PSUPABASE_URL="${SUPABASE_URL}" \
             -PSUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}" \
             -PADMOB_BANNER_ID="${ADMOB_BANNER_ID}" \
             -PADMOB_APP_ID="${ADMOB_APP_ID}"
 
-      - name: Upload APK
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: elan-debug-apk
-          path: build/outputs/apk/debug/*.apk
+          name: ELAN-RELEASE-APK
+          path: build/outputs/apk/release/*.apk
           if-no-files-found: error
