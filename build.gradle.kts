@@ -1,4 +1,4 @@
-iimport org.gradle.api.tasks.Copy
+import org.gradle.api.tasks.Copy
 
 plugins {
     id("com.android.application") version "8.7.3"
